@@ -1,0 +1,3 @@
+<library path="trace_terminal_controller">
+  <class type="trace::TerminalController" base_class_type="nav2_core::Controller"/>
+</library>

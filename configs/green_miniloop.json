@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "target": "green_block",
+  "scope": "controlled single target in nearby floor ROI",
+  "backend": "existing_host_ros1_melodic",
+  "ssh_alias": "jetauto",
+  "remote_script": "/home/jetauto/trace_validation/bin/green_patrol_ros1.py",
+  "remote_data_root": "/home/jetauto/trace_validation",
+  "speed_mps": 0.04,
+  "pulse_seconds": 2.5,
+  "nominal_segment_m": 0.1,
+  "maximum_pulse_seconds": 3.75,
+  "forward_stop_x_m": 0.4,
+  "rear_stop_x_m": 0.35,
+  "corridor_half_width_m": 0.25,
+  "return_policy": "supervised same-route reverse; rear all-inf treated as unknown; operator explicitly confirmed",
+  "image_topic": "/astra_cam/rgb/image_raw/compressed",
+  "event_database": "data/trace_events.sqlite3",
+  "requires_onsite_confirmation": true,
+  "requires_independent_stop_watchdog": true
+}

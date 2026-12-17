@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trace.local/schemas/observation_result.schema.json",
+  "title": "TRACE Observation Result",
+  "description": "Offline observation record exchanged by perception and memory modules. Example values in this package are simulated.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "task_id",
+    "target_id",
+    "point_id",
+    "map_version",
+    "capture_timestamp",
+    "image_path",
+    "observation_status",
+    "detection",
+    "visibility_evidence",
+    "producer"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "target_id": {"type": "string", "minLength": 1},
+    "region_id": {"type": ["string", "null"]},
+    "point_id": {"type": "string", "minLength": 1},
+    "map_version": {"type": "string", "minLength": 1},
+    "capture_timestamp": {"type": "string", "format": "date-time"},
+    "image_path": {"type": "string", "minLength": 1},
+    "robot_pose": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["x_m", "y_m", "yaw_rad", "source"],
+          "properties": {
+            "x_m": {"type": "number"},
+            "y_m": {"type": "number"},
+            "yaw_rad": {"type": "number"},
+            "source": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "observation_status": {
+      "type": "string",
+      "enum": ["VISIBLE_TARGET", "CLEAR_NO_TARGET", "UNOBSERVABLE", "NAVIGATION_FAILED"]
+    },
+    "detection": {
+      "type": "object",
+      "required": ["target_detected", "confidence", "bbox_xywh", "detector_version"],
+      "properties": {
+        "target_detected": {"type": "boolean"},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "bbox_xywh": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "array",
+              "prefixItems": [
+                {"type": "integer", "minimum": 0},
+                {"type": "integer", "minimum": 0},
+                {"type": "integer", "minimum": 1},
+                {"type": "integer", "minimum": 1}
+              ],
+              "items": false
+            }
+          ]
+        },
+        "detector_version": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "visibility_evidence": {
+      "type": "object",
+      "required": ["region_covered", "occlusion", "image_valid", "reason"],
+      "properties": {
+        "region_covered": {"type": ["boolean", "null"]},
+        "occlusion": {"type": ["boolean", "null"]},
+        "image_valid": {"type": "boolean"},
+        "reason": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "producer": {
+      "type": "object",
+      "required": ["module", "version", "data_kind"],
+      "properties": {
+        "module": {"type": "string"},
+        "version": {"type": "string"},
+        "data_kind": {"type": "string", "enum": ["simulated", "real_image", "robot_run"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="TerminalApproach">
+      <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+      <FollowPath path="{path}" controller_id="TerminalApproach" goal_checker_id="terminal_goal_checker"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

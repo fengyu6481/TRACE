@@ -1,0 +1,13 @@
+{
+  "confirmed": true,
+  "frame": "odom",
+  "xmin": -0.5,
+  "xmax": 4.0,
+  "ymin": -1.0,
+  "ymax": 3.0,
+  "robot_radius": 0.3,
+  "session_id": "84ea9a4a7af44951a867d61a550a8263",
+  "source": "User corrected pose: returned to first starting point; onsite supervision confirmed",
+  "origin": "Fresh ICP/EKF origin at current original starting position and heading",
+  "footprint_basis": "URDF full transformed mesh circumscribed radius 0.190561 m; modeled navigation radius 0.30 m including 0.109 m reserve"
+}

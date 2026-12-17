@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101613">
+  <title>TRACE · 实车展示</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="identity">
+        <span class="logo" aria-hidden="true"><i></i></span>
+        <div><strong>TRACE</strong><span>JetAuto / 室内物品搜索</span></div>
+      </div>
+      <div id="connection" class="status" data-tone="muted" role="status"><i></i><span>连接中</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>实车展示</h1>
+      <div id="gate" class="status gate" data-tone="muted"><i></i><span>等待车端状态</span></div>
+    </div>
+
+    <section class="sensors" aria-label="实时车载数据">
+      <article class="panel sensor">
+        <header class="panel-head">
+          <div class="panel-title"><span class="icon camera-icon" aria-hidden="true"></span><h2>实时相机</h2></div>
+          <div id="camera-status" class="status" data-tone="muted"><i></i><span>等待画面</span></div>
+        </header>
+        <div class="viewport camera-viewport">
+          <img id="camera" alt="JetAuto 车载相机画面" hidden>
+          <span id="camera-placeholder" class="placeholder">等待车载相机画面</span>
+        </div>
+        <footer class="panel-foot"><span>JetAuto RGB</span><time id="camera-time">—</time></footer>
+      </article>
+      <article class="panel sensor">
+        <header class="panel-head">
+          <div class="panel-title"><span class="icon map-icon" aria-hidden="true"></span><h2>地图与车姿</h2></div>
+          <div id="pose-status" class="status" data-tone="muted"><i></i><span>等待定位</span></div>
+        </header>
+        <div class="viewport map-viewport">
+          <canvas id="map" role="img" aria-label="室内占用栅格地图与小车朝向" hidden></canvas>
+          <span id="map-placeholder" class="placeholder">等待栅格地图</span>
+          <div id="map-key" class="map-key" hidden><span><i></i>车头朝向</span><span>↑ +Y / → +X</span></div>
+        </div>
+        <footer class="panel-foot"><span id="map-source">/map</span><span id="pose-value">—</span></footer>
+      </article>
+    </section>
+
+    <section class="memory" aria-labelledby="memory-title">
+      <div class="section-head"><h2 id="memory-title">物品记忆</h2><span>最后一次确认</span></div>
+      <div class="targets" id="targets"></div>
+    </section>
+
+    <section class="panel task" aria-labelledby="task-title">
+      <header class="panel-head">
+        <div class="panel-title"><span class="icon task-icon" aria-hidden="true"></span><h2 id="task-title">搜索任务</h2></div>
+        <button type="button" class="button cancel" id="cancel" hidden>取消任务</button>
+      </header>
+      <div id="task-body" class="task-body" aria-live="polite">暂无搜索任务</div>
+    </section>
+  </main>
+
+  <template id="target-template">
+    <article class="panel target">
+      <div class="target-top">
+        <span class="cube" aria-hidden="true"></span>
+        <div class="target-info"><h3></h3><p class="target-region">读取记忆中</p><time class="target-time"></time></div>
+        <a class="evidence" target="_blank" rel="noopener" hidden><img alt="最后一次确认证据"></a>
+      </div>
+      <div class="target-bottom"><button type="button" class="button find" disabled></button><span class="target-reason"></span></div>
+    </article>
+  </template>
+</body>
+</html>

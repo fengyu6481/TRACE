@@ -1,0 +1,2 @@
+event_id,task_id,target_id,region_id,point_id,map_version,capture_timestamp,image_path,operator_visibility_label,target_present_label,navigation_status,data_kind,notes
+mock-visible-001,mock-task-001,red_target,region_A,P1A,mock-map-v1,2026-11-24T09:00:00+08:00,fixtures/images/mock-visible-001.jpg,visible,yes,simulated,simulated,Placeholder row only. Replace with verified metadata before use.

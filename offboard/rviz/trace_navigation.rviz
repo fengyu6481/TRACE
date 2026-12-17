@@ -1,0 +1,210 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded: []
+      Splitter Ratio: 0.55
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Saved map
+      Enabled: true
+      Alpha: 1
+      Color Scheme: map
+      Draw Behind: true
+      Use Timestamp: false
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /map
+      Value: true
+    - Class: rviz_default_plugins/LaserScan
+      Name: Raw lidar
+      Enabled: true
+      Color: 45; 222; 147
+      Color Transformer: FlatColor
+      Position Transformer: XYZ
+      Style: Points
+      Size (Pixels): 3
+      Decay Time: 0
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /scan_raw
+      Value: true
+    - Class: rviz_default_plugins/Axes
+      Name: Robot heading
+      Enabled: true
+      Reference Frame: base_footprint
+      Length: 0.24
+      Radius: 0.016
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Name: Coordinate frames
+      Enabled: false
+      Frame Timeout: 10
+      Frames:
+        All Enabled: true
+      Marker Scale: 0.45
+      Show Arrows: false
+      Show Axes: true
+      Show Names: false
+      Value: false
+    - Class: rviz_common/Group
+      Name: Nav2
+      Enabled: true
+      Displays:
+        - Class: rviz_default_plugins/Map
+          Name: Bounded map input
+          Enabled: false
+          Alpha: 0.45
+          Color Scheme: map
+          Draw Behind: true
+          Use Timestamp: false
+          Topic:
+            Depth: 1
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /trace/bounded_map
+          Value: false
+        - Class: rviz_default_plugins/Map
+          Name: Global costmap
+          Enabled: false
+          Alpha: 0.26
+          Color Scheme: costmap
+          Draw Behind: false
+          Use Timestamp: false
+          Topic:
+            Depth: 1
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /global_costmap/costmap
+          Update Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /global_costmap/costmap_updates
+          Value: false
+        - Class: rviz_default_plugins/Map
+          Name: Local costmap
+          Enabled: false
+          Alpha: 0.43
+          Color Scheme: costmap
+          Draw Behind: false
+          Use Timestamp: false
+          Topic:
+            Depth: 1
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /local_costmap/costmap
+          Update Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /local_costmap/costmap_updates
+          Value: false
+        - Class: rviz_default_plugins/Polygon
+          Name: Robot footprint
+          Enabled: true
+          Color: 255; 186; 68
+          Alpha: 1
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /local_costmap/published_footprint
+          Value: true
+        - Class: rviz_default_plugins/Path
+          Name: Global path
+          Enabled: true
+          Color: 255; 217; 61
+          Line Style: Billboards
+          Line Width: 0.025
+          Buffer Length: 1
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /plan
+          Value: true
+        - Class: rviz_default_plugins/Path
+          Name: Collision projection
+          Enabled: true
+          Color: 94; 194; 255
+          Line Style: Billboards
+          Line Width: 0.025
+          Buffer Length: 1
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /lookahead_collision_arc
+          Value: true
+        - Class: rviz_default_plugins/LaserScan
+          Name: Nav2 lidar
+          Enabled: false
+          Color: 255; 150; 70
+          Color Transformer: FlatColor
+          Position Transformer: XYZ
+          Style: Points
+          Size (Pixels): 3
+          Decay Time: 0
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Best Effort
+            Value: /trace/scan
+          Value: false
+        - Class: rviz_default_plugins/PointCloud2
+          Name: Depth obstacles
+          Enabled: false
+          Color: 203; 129; 253
+          Color Transformer: FlatColor
+          Position Transformer: XYZ
+          Style: Points
+          Size (Pixels): 3
+          Decay Time: 0
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Best Effort
+            Value: /trace/depth/points
+          Value: false
+  Enabled: true
+  Global Options:
+    Background Color: 44; 50; 58
+    Fixed Frame: map
+    Frame Rate: 24
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top-down map
+      Scale: 125
+      X: 1.6
+      Y: 0.5
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1240
+  Height: 820

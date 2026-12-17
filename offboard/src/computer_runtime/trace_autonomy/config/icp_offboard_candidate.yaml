@@ -1,0 +1,36 @@
+/**:
+  ros__parameters:
+    Icp/CorrespondenceRatio: '0.2'
+    Icp/Epsilon: '0.001'
+    Icp/Iterations: '30'
+    Icp/MaxCorrespondenceDistance: '0.15'
+    Icp/MaxRotation: '0.15'
+    Icp/MaxTranslation: '0.12'
+    Icp/OutlierRatio: '0.7'
+    Icp/PointToPlane: 'false'
+    Icp/PointToPlaneK: '5'
+    Icp/PointToPlaneLowComplexityStrategy: '0'
+    Icp/PointToPlaneMinComplexity: '0.02'
+    Icp/RangeMax: '8.0'
+    Icp/RangeMin: '0.3'
+    Icp/Strategy: '0'
+    Icp/VoxelSize: '0.04'
+    Odom/GuessMotion: 'true'
+    Odom/GuessSmoothingDelay: '0.3'
+    Odom/ResetCountdown: '0'
+    Odom/ScanKeyFrameThr: '0.95'
+    Odom/Strategy: '0'
+    OdomF2M/BundleAdjustment: '0'
+    OdomF2M/ScanMaxSize: '5000'
+    OdomF2M/ScanSubtractRadius: '0.05'
+    Reg/Force3DoF: 'true'
+    Reg/Strategy: '1'
+    expected_update_rate: 0.0
+    frame_id: base_footprint
+    odom_frame_id: odom
+    publish_tf: false
+    qos: 2
+    queue_size: 1
+    scan_cloud_is_2d: true
+    scan_cloud_max_points: 0
+    wait_for_transform: 0.1

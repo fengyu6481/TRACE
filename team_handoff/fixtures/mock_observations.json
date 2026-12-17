@@ -1,0 +1,51 @@
+{
+  "data_kind": "simulated",
+  "warning": "These records are test fixtures, not laboratory photographs or robot results.",
+  "observations": [
+    {
+      "event_id": "mock-task-001:visible-001",
+      "task_id": "mock-task-001",
+      "target_id": "red_target",
+      "region_id": "region_A",
+      "point_id": "P1A",
+      "map_version": "mock-map-v1",
+      "capture_timestamp": "2026-11-24T09:00:00+08:00",
+      "image_path": "fixtures/images/mock-visible-001.png",
+      "robot_pose": {"x_m": 0.5, "y_m": 3.0, "yaw_rad": 0.0, "source": "simulated_fixture"},
+      "observation_status": "VISIBLE_TARGET",
+      "detection": {"target_detected": true, "confidence": 0.92, "bbox_xywh": [140, 90, 48, 52], "detector_version": "mock-detector-v1"},
+      "visibility_evidence": {"region_covered": true, "occlusion": false, "image_valid": true, "reason": "simulated visible case"},
+      "producer": {"module": "fixture", "version": "1.0", "data_kind": "simulated"}
+    },
+    {
+      "event_id": "mock-task-001:occluded-001",
+      "task_id": "mock-task-001",
+      "target_id": "red_target",
+      "region_id": "region_A",
+      "point_id": "P1",
+      "map_version": "mock-map-v1",
+      "capture_timestamp": "2026-11-24T09:01:00+08:00",
+      "image_path": "fixtures/images/mock-occluded-001.png",
+      "robot_pose": null,
+      "observation_status": "UNOBSERVABLE",
+      "detection": {"target_detected": false, "confidence": null, "bbox_xywh": null, "detector_version": "mock-detector-v1"},
+      "visibility_evidence": {"region_covered": false, "occlusion": true, "image_valid": true, "reason": "simulated occluded case"},
+      "producer": {"module": "fixture", "version": "1.0", "data_kind": "simulated"}
+    },
+    {
+      "event_id": "mock-task-002:clear-empty-001",
+      "task_id": "mock-task-002",
+      "target_id": "red_target",
+      "region_id": "region_B",
+      "point_id": "P2",
+      "map_version": "mock-map-v1",
+      "capture_timestamp": "2026-11-24T09:02:00+08:00",
+      "image_path": "fixtures/images/mock-clear-empty-001.png",
+      "robot_pose": null,
+      "observation_status": "CLEAR_NO_TARGET",
+      "detection": {"target_detected": false, "confidence": null, "bbox_xywh": null, "detector_version": "mock-detector-v1"},
+      "visibility_evidence": {"region_covered": true, "occlusion": false, "image_valid": true, "reason": "simulated clear empty case"},
+      "producer": {"module": "fixture", "version": "1.0", "data_kind": "simulated"}
+    }
+  ]
+}

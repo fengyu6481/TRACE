@@ -1,0 +1,13 @@
+string mode
+string target_color
+float32 timeout_sec
+---
+string status
+string map_id
+string evidence_path
+string detail
+---
+string stage
+uint32 completed_views
+uint32 confirmed_objects
+string detail
